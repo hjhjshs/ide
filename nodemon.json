@@ -1,0 +1,8 @@
+{
+  "watch": ["src/main", "src/preload"],
+  "ext": "ts,js,json",
+  "ignore": ["src/main/**/*.spec.ts", "src/preload/**/*.spec.ts"],
+  "exec": "npm run start",
+  "restartable": "rs",
+  "delay": 1000
+}

@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&amp;family=JetBrains+Mono:wght@400;500&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        ::-webkit-scrollbar {
+            width: 4px;
+            height: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #E0E0E0;
+            border-radius: 2px;
+        }
+        .code-syntax-keyword { color: #005da7; font-weight: 500; }
+        .code-syntax-func { color: #2976c7; }
+        .code-syntax-string { color: #5d5f5f; }
+        .code-syntax-comment { color: #717783; font-style: italic; }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-surface-variant": "#414751",
+                        "surface-container-highest": "#e2e2e2",
+                        "inverse-primary": "#a4c9ff",
+                        "on-secondary-container": "#5f6161",
+                        "surface-variant": "#e2e2e2",
+                        "on-primary-fixed": "#001c39",
+                        "inverse-surface": "#2f3131",
+                        "primary-container": "#2976c7",
+                        "on-tertiary-container": "#fdfcfc",
+                        "on-primary-container": "#fdfcff",
+                        "on-secondary": "#ffffff",
+                        "surface-dim": "#dadada",
+                        "tertiary-container": "#737575",
+                        "on-surface": "#1a1c1c",
+                        "on-tertiary-fixed": "#1a1c1c",
+                        "outline-variant": "#c1c7d3",
+                        "surface-bright": "#f9f9f9",
+                        "primary": "#005da7",
+                        "primary-fixed": "#d4e3ff",
+                        "error": "#ba1a1a",
+                        "tertiary-fixed": "#e2e2e2",
+                        "surface": "#f9f9f9",
+                        "surface-container-high": "#e8e8e8",
+                        "tertiary": "#5b5c5c",
+                        "on-tertiary": "#ffffff",
+                        "surface-container": "#eeeeee",
+                        "inverse-on-surface": "#f0f1f1",
+                        "error-container": "#ffdad6",
+                        "on-background": "#1a1c1c",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "secondary": "#5d5f5f",
+                        "surface-container-low": "#f3f3f4",
+                        "on-primary-fixed-variant": "#004883",
+                        "on-secondary-fixed-variant": "#454747",
+                        "on-tertiary-fixed-variant": "#454747",
+                        "secondary-container": "#dcdddd",
+                        "on-error": "#ffffff",
+                        "secondary-fixed": "#e2e2e2",
+                        "background": "#f9f9f9",
+                        "surface-tint": "#0060ac",
+                        "primary-fixed-dim": "#a4c9ff",
+                        "outline": "#717783",
+                        "on-secondary-fixed": "#1a1c1c",
+                        "secondary-fixed-dim": "#c6c6c7",
+                        "tertiary-fixed-dim": "#c6c6c6",
+                        "on-error-container": "#93000a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "panel-padding": "12px",
+                        "xl": "32px",
+                        "sm": "8px",
+                        "gutter": "1px",
+                        "unit": "4px",
+                        "xs": "4px",
+                        "md": "16px",
+                        "lg": "24px"
+                    },
+                    "fontFamily": {
+                        "h1": ["Inter"],
+                        "label-caps": ["Inter"],
+                        "code-sm": ["JetBrains Mono"],
+                        "code-main": ["JetBrains Mono"],
+                        "body-sm": ["Inter"],
+                        "h2": ["Inter"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "h1": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                        "label-caps": ["11px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "code-sm": ["12px", {"lineHeight": "18px", "fontWeight": "400"}],
+                        "code-main": ["14px", {"lineHeight": "22px", "fontWeight": "400"}],
+                        "body-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                        "h2": ["18px", {"lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-surface text-on-surface font-body-md overflow-hidden h-screen flex flex-col">
+<!-- Top Navigation Bar -->
+<header class="h-12 w-full border-b border-gray-100 flex items-center justify-between px-4 sticky top-0 z-30 bg-white">
+<div class="flex items-center gap-4">
+<span class="font-black text-gray-900 tracking-tight text-lg">CodeAI</span>
+<div class="h-4 w-px bg-outline-variant mx-2"></div>
+<div class="flex items-center gap-3">
+<button class="text-xs font-body-sm text-on-surface-variant hover:text-primary transition-colors">File</button>
+<button class="text-xs font-body-sm text-on-surface-variant hover:text-primary transition-colors">Edit</button>
+<button class="text-xs font-body-sm text-on-surface-variant hover:text-primary transition-colors">Selection</button>
+<button class="text-xs font-body-sm text-on-surface-variant hover:text-primary transition-colors">Terminal</button>
+</div>
+</div>
+<div class="flex-1 flex justify-center max-w-xl px-4">
+<div class="w-full relative group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-sm text-outline">search</span>
+<input class="w-full h-8 bg-surface-container-low border-none rounded text-xs px-10 focus:ring-1 focus:ring-primary focus:bg-white transition-all" placeholder="Search project files..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-1.5 hover:bg-surface-container rounded opacity-80 hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-[20px]">splitscreen</span>
+</button>
+<button class="p-1.5 hover:bg-surface-container rounded opacity-80 hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</div>
+</header>
+<div class="flex-1 flex overflow-hidden">
+<!-- Side Navigation Rail (Activity Bar) -->
+<nav class="w-[64px] h-full border-r border-gray-200 bg-gray-50 flex flex-col items-center py-4 z-40">
+<div class="flex flex-col gap-2 w-full items-center">
+<button class="w-12 h-12 flex items-center justify-center text-blue-600 border-l-2 border-blue-600 bg-blue-50/50 scale-95 transition-transform" title="Explorer">
+<span class="material-symbols-outlined">description</span>
+</button>
+<button class="w-12 h-12 flex items-center justify-center text-gray-400 hover:text-gray-900 hover:bg-gray-100 transition-colors" title="Search">
+<span class="material-symbols-outlined">search</span>
+</button>
+<button class="w-12 h-12 flex items-center justify-center text-gray-400 hover:text-gray-900 hover:bg-gray-100 transition-colors" title="Source Control">
+<span class="material-symbols-outlined">account_tree</span>
+</button>
+<button class="w-12 h-12 flex items-center justify-center text-gray-400 hover:text-gray-900 hover:bg-gray-100 transition-colors" title="AI Chat">
+<span class="material-symbols-outlined">smart_toy</span>
+</button>
+</div>
+<div class="mt-auto flex flex-col gap-2 w-full items-center">
+<button class="w-12 h-12 flex items-center justify-center text-gray-400 hover:text-gray-900 hover:bg-gray-100 transition-colors">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<button class="w-12 h-12 flex items-center justify-center text-gray-400 hover:text-gray-900 hover:bg-gray-100 transition-colors">
+<span class="material-symbols-outlined">person</span>
+</button>
+</div>
+</nav>
+<!-- Sidecar (File Explorer) -->
+<aside class="w-[260px] flex-shrink-0 bg-white border-r border-gray-100 flex flex-col">
+<div class="px-4 py-3 flex items-center justify-between">
+<span class="text-label-caps font-label-caps text-on-surface-variant uppercase">Explorer</span>
+<span class="material-symbols-outlined text-sm text-outline">more_horiz</span>
+</div>
+<div class="flex-1 overflow-y-auto px-2">
+<div class="group">
+<div class="flex items-center gap-1 py-1 px-2 cursor-pointer hover:bg-surface-container rounded-sm transition-colors">
+<span class="material-symbols-outlined text-sm text-outline">expand_more</span>
+<span class="text-body-sm font-semibold">src</span>
+</div>
+<div class="pl-5 space-y-0.5">
+<div class="flex items-center gap-2 py-1 px-2 bg-blue-50/50 border-l border-blue-600 cursor-pointer">
+<span class="material-symbols-outlined text-[16px] text-blue-600" data-weight="fill">description</span>
+<span class="text-body-sm text-blue-600 font-medium">index.py</span>
+</div>
+<div class="flex items-center gap-2 py-1 px-2 hover:bg-surface-container cursor-pointer transition-colors group/item">
+<span class="material-symbols-outlined text-[16px] text-outline">description</span>
+<span class="text-body-sm text-on-surface-variant">utils.py</span>
+</div>
+<div class="flex items-center gap-2 py-1 px-2 hover:bg-surface-container cursor-pointer transition-colors group/item">
+<span class="material-symbols-outlined text-[16px] text-outline">description</span>
+<span class="text-body-sm text-on-surface-variant">models.py</span>
+</div>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Stage (Editor) -->
+<main class="flex-1 flex flex-col min-w-0 bg-white">
+<!-- Tabs -->
+<div class="flex items-center h-10 bg-surface-container-low border-b border-gray-100 overflow-x-auto">
+<div class="flex items-center h-full px-4 border-r border-gray-100 bg-white border-t-2 border-t-primary min-w-[120px]">
+<span class="material-symbols-outlined text-sm mr-2 text-primary">description</span>
+<span class="text-body-sm font-medium text-primary">index.py</span>
+<span class="material-symbols-outlined text-[14px] ml-4 text-outline hover:text-on-surface transition-colors cursor-pointer">close</span>
+</div>
+<div class="flex items-center h-full px-4 border-r border-gray-100 hover:bg-white transition-colors cursor-pointer min-w-[120px] opacity-70">
+<span class="material-symbols-outlined text-sm mr-2 text-outline">description</span>
+<span class="text-body-sm">utils.py</span>
+<span class="material-symbols-outlined text-[14px] ml-4 text-outline hover:text-on-surface transition-colors cursor-pointer">close</span>
+</div>
+</div>
+<!-- Editor Content -->
+<div class="flex-1 overflow-auto font-code-main text-code-main p-6 flex gap-6">
+<!-- Line Numbers -->
+<div class="flex flex-col text-right pr-4 text-outline select-none opacity-50 border-r border-gray-50 leading-[22px]">
+<div>38</div><div>39</div><div>40</div><div>41</div><div class="text-primary font-bold">42</div><div>43</div><div>44</div><div>45</div><div>46</div><div>47</div><div>48</div>
+</div>
+<!-- Code Logic -->
+<div class="flex-1 whitespace-pre">
+<span class="code-syntax-keyword">def</span> <span class="code-syntax-func">process_request</span>(request_id: <span class="code-syntax-keyword">str</span>):
+    <span class="code-syntax-comment"># Initialize the processing pipeline</span>
+    pipeline = <span class="code-syntax-func">DataPipeline</span>(env=<span class="code-syntax-string">"production"</span>)
+    
+    <span class="code-syntax-keyword">try</span>:
+        result = pipeline.<span class="code-syntax-func">run</span>(request_id)
+        <span class="code-syntax-keyword">return</span> {
+            <span class="code-syntax-string">"status"</span>: <span class="code-syntax-string">"success"</span>,
+            <span class="code-syntax-string">"payload"</span>: result
+        }
+    <span class="code-syntax-keyword">except</span> <span class="code-syntax-func">ProcessingError</span> <span class="code-syntax-keyword">as</span> e:
+        <span class="code-syntax-func">logger</span>.<span class="code-syntax-func">error</span>(f<span class="code-syntax-string">"Failed to process {request_id}: {e}"</span>)
+        <span class="code-syntax-keyword">return</span> <span class="code-syntax-keyword">None</span>
+<span class="code-syntax-comment"># TODO: Implement batch processing for optimization</span>
+</div>
+</div>
+</main>
+<!-- Right Sidecar (AI Assistant) -->
+<aside class="w-[320px] flex-shrink-0 bg-surface-container-lowest border-l border-gray-100 flex flex-col">
+<div class="px-4 py-3 border-b border-gray-50 flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-lg">smart_toy</span>
+<span class="text-body-md font-bold">AI Assistant</span>
+</div>
+<span class="material-symbols-outlined text-sm text-outline">close</span>
+</div>
+<div class="flex-1 overflow-y-auto p-4 space-y-4">
+<!-- AI Chat Message -->
+<div class="space-y-2">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 bg-primary-container rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-[14px] text-white">bolt</span>
+</div>
+<span class="text-label-caps font-bold">CODEAI</span>
+</div>
+<div class="bg-surface-container-low p-3 rounded-lg text-body-sm leading-relaxed text-on-surface-variant">
+                        I noticed that <code class="bg-surface-container p-0.5 rounded">DataPipeline</code> is initialized on every call. Should I suggest a singleton pattern or a cached dependency?
+                    </div>
+</div>
+<!-- AI Suggestion Chip -->
+<div class="bg-blue-50/30 border border-blue-100 p-3 rounded-lg space-y-2">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-primary text-[16px]">auto_awesome</span>
+<span class="text-xs font-bold text-primary uppercase tracking-wider">Suggestion</span>
+</div>
+<p class="text-body-sm text-on-surface-variant">Refactor <code class="text-primary">process_request</code> to use async/await for better throughput.</p>
+<button class="w-full py-1.5 bg-primary text-white text-xs font-bold rounded-sm shadow-sm hover:bg-primary-fixed-variant transition-colors">Apply Refactor</button>
+</div>
+</div>
+<!-- AI Input -->
+<div class="p-4 border-t border-gray-100 bg-white">
+<div class="relative">
+<textarea class="w-full bg-surface-container-low border-none rounded-lg p-3 pr-10 text-body-sm resize-none focus:ring-1 focus:ring-primary h-20" placeholder="Ask AI anything..."></textarea>
+<button class="absolute right-2 bottom-2 p-1.5 text-primary">
+<span class="material-symbols-outlined">send</span>
+</button>
+</div>
+<div class="flex items-center gap-2 mt-2">
+<span class="text-[10px] text-outline font-label-caps uppercase">Supports: Code Review, Debug, Unit Tests</span>
+</div>
+</div>
+</aside>
+</div>
+<!-- Status Bar -->
+<footer class="h-6 bg-primary text-white flex items-center justify-between px-3 text-[11px] font-body-sm z-50">
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-1 hover:bg-white/10 px-2 cursor-pointer h-full">
+<span class="material-symbols-outlined text-[14px]">account_tree</span>
+<span>main*</span>
+</div>
+<div class="flex items-center gap-1 hover:bg-white/10 px-2 cursor-pointer h-full">
+<span class="material-symbols-outlined text-[14px]">sync</span>
+</div>
+<div class="flex items-center gap-1 hover:bg-white/10 px-2 cursor-pointer h-full">
+<span class="material-symbols-outlined text-[14px]">error_outline</span>
+<span>0</span>
+<span class="material-symbols-outlined text-[14px]">warning_amber</span>
+<span>2</span>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="px-2 h-full flex items-center hover:bg-white/10 cursor-pointer">Spaces: 4</div>
+<div class="px-2 h-full flex items-center hover:bg-white/10 cursor-pointer">UTF-8</div>
+<div class="px-2 h-full flex items-center hover:bg-white/10 cursor-pointer">Python 3.10.2</div>
+<div class="px-2 h-full flex items-center hover:bg-white/10 cursor-pointer">Line 42, Col 12</div>
+<div class="px-2 h-full flex items-center hover:bg-white/10 cursor-pointer">
+<span class="material-symbols-outlined text-[14px]">notifications</span>
+</div>
+</div>
+</footer>
+</body></html>

@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Manrope:wght@600;700;800&amp;family=Fira+Code:wght@450&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "secondary": "#576065",
+                "primary": "#004ac6",
+                "tertiary-container": "#bc4800",
+                "on-secondary-fixed-variant": "#3f484d",
+                "on-surface-variant": "#434655",
+                "primary-fixed": "#dbe1ff",
+                "surface-bright": "#f9f9f9",
+                "surface-container-highest": "#e2e2e2",
+                "outline-variant": "#c3c6d7",
+                "on-tertiary": "#ffffff",
+                "surface-variant": "#e2e2e2",
+                "on-error": "#ffffff",
+                "secondary-fixed": "#dbe4ea",
+                "surface": "#f9f9f9",
+                "on-primary-fixed": "#00174b",
+                "surface-tint": "#0053db",
+                "surface-dim": "#dadada",
+                "on-secondary": "#ffffff",
+                "error-container": "#ffdad6",
+                "surface-container-low": "#f3f3f3",
+                "secondary-fixed-dim": "#bfc8ce",
+                "inverse-surface": "#2f3131",
+                "secondary-container": "#dbe4ea",
+                "on-primary": "#ffffff",
+                "surface-container-high": "#e8e8e8",
+                "background": "#f5f5f5",
+                "inverse-on-surface": "#f1f1f1",
+                "on-background": "#1a1c1c",
+                "on-tertiary-container": "#ffede6",
+                "outline": "#737686",
+                "surface-container-lowest": "#ffffff",
+                "primary-fixed-dim": "#b4c5ff",
+                "surface-container": "#eeeeee",
+                "primary-container": "#2563eb",
+                "tertiary": "#943700",
+                "on-surface": "#1a1c1c",
+                "error": "#ba1a1a",
+                "on-primary-fixed-variant": "#003ea8",
+                "on-primary-container": "#eeefff",
+                "on-secondary-fixed": "#141d21",
+                "tertiary-fixed": "#ffdbcd"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+            },
+            "spacing": {
+                "sidebar-width": "260px",
+                "lg": "24px",
+                "xs": "4px",
+                "unit": "4px",
+                "md": "16px",
+                "editor-padding": "32px",
+                "sm": "8px",
+                "xl": "48px"
+            },
+            "fontFamily": {
+                "body-sm": ["Inter"],
+                "code-base": ["Fira Code", "monospace"],
+                "h2": ["Manrope"],
+                "h1": ["Manrope"],
+                "body-base": ["Inter"],
+                "label-caps": ["Inter"]
+            },
+            "fontSize": {
+                "body-sm": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                "code-base": ["13px", {"lineHeight": "1.6", "fontWeight": "450"}],
+                "h2": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                "h1": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                "body-base": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                "label-caps": ["11px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .code-syntax-keyword { color: #859900; }
+        .code-syntax-type { color: #b58900; }
+        .code-syntax-string { color: #2aa198; }
+        .code-syntax-comment { color: #93a1a1; }
+        .code-syntax-function { color: #268bd2; }
+        .ai-gradient {
+            background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+        }
+    </style>
+</head>
+<body class="bg-background font-body-base text-on-background overflow-hidden h-screen flex flex-col">
+<!-- TopNavBar Cluster -->
+<header class="bg-slate-50 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex justify-between items-center h-12 px-4 w-full z-50">
+<div class="flex items-center gap-md">
+<span class="text-lg font-bold text-slate-900 dark:text-white font-h1">CodeAI</span>
+<div class="hidden md:flex ml-xl items-center gap-lg">
+<span class="text-blue-600 border-b-2 border-blue-600 font-manrope text-sm font-medium cursor-pointer py-3 h-12 flex items-center">Explorer</span>
+<span class="text-slate-500 hover:text-slate-700 font-manrope text-sm font-medium cursor-pointer py-3 h-12 flex items-center transition-colors">Debug</span>
+<span class="text-slate-500 hover:text-slate-700 font-manrope text-sm font-medium cursor-pointer py-3 h-12 flex items-center transition-colors">Terminal</span>
+</div>
+</div>
+<div class="flex items-center gap-sm">
+<div class="bg-slate-100 dark:bg-slate-800 rounded-lg px-sm py-1 flex items-center gap-xs">
+<span class="material-symbols-outlined text-slate-400 text-[18px]">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-sm w-48 text-on-surface-variant" placeholder="Search project..." type="text"/>
+</div>
+<button class="p-2 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors cursor-pointer">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors cursor-pointer">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+</div>
+</header>
+<div class="flex flex-1 overflow-hidden">
+<!-- SideNavBar (Left) -->
+<nav class="bg-slate-50 dark:bg-slate-950 border-r border-slate-200 dark:border-slate-800 flex flex-col items-center py-4 space-y-6 h-full w-16 z-40">
+<div class="flex flex-col items-center space-y-6 flex-1">
+<div class="text-blue-600 dark:text-blue-400 border-l-2 border-blue-600 px-4 cursor-pointer duration-200">
+<span class="material-symbols-outlined" data-icon="folder_open">folder_open</span>
+</div>
+<div class="text-slate-400 dark:text-slate-600 hover:text-slate-900 dark:hover:text-slate-200 px-4 cursor-pointer duration-200 transition-all">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+</div>
+<div class="text-slate-400 dark:text-slate-600 hover:text-slate-900 dark:hover:text-slate-200 px-4 cursor-pointer duration-200 transition-all">
+<span class="material-symbols-outlined" data-icon="account_tree">account_tree</span>
+</div>
+<div class="text-slate-400 dark:text-slate-600 hover:text-slate-900 dark:hover:text-slate-200 px-4 cursor-pointer duration-200 transition-all">
+<span class="material-symbols-outlined" data-icon="extension">extension</span>
+</div>
+</div>
+<div class="pb-4">
+<div class="text-slate-400 dark:text-slate-600 hover:text-slate-900 dark:hover:text-slate-200 px-4 cursor-pointer duration-200 transition-all">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</div>
+</div>
+</nav>
+<!-- Main Workspace (Center + AI Sidebar) -->
+<main class="flex flex-1 overflow-hidden">
+<!-- Code Editor Surface -->
+<section class="flex-1 flex flex-col min-w-0 bg-white">
+<!-- Editor Tabs -->
+<div class="flex items-center bg-surface-container-low h-10 border-b border-outline-variant px-sm gap-xs">
+<div class="flex items-center h-full px-md bg-white border-b-2 border-primary gap-sm">
+<span class="material-symbols-outlined text-[16px] text-blue-500">description</span>
+<span class="font-body-sm text-on-surface">App.ts</span>
+<span class="material-symbols-outlined text-[14px] text-on-surface-variant hover:bg-slate-100 rounded-sm cursor-pointer">close</span>
+</div>
+<div class="flex items-center h-full px-md opacity-60 gap-sm hover:bg-slate-200 cursor-pointer transition-colors">
+<span class="material-symbols-outlined text-[16px] text-slate-500">description</span>
+<span class="font-body-sm text-on-surface">utils.ts</span>
+</div>
+</div>
+<!-- Breadcrumbs -->
+<div class="flex items-center px-lg py-xs gap-xs border-b border-outline-variant/30 text-on-secondary-fixed-variant">
+<span class="font-label-caps text-on-secondary-fixed-variant">src</span>
+<span class="material-symbols-outlined text-[12px]">chevron_right</span>
+<span class="font-label-caps text-on-secondary-fixed-variant">App.ts</span>
+</div>
+<!-- Editor Canvas -->
+<div class="flex-1 overflow-auto p-editor-padding font-code-base text-code-base selection:bg-primary/20">
+<div class="flex gap-lg">
+<!-- Line Numbers -->
+<div class="flex flex-col text-right text-slate-300 pr-md select-none border-r border-slate-100">
+<span>1</span>
+<span>2</span>
+<span>3</span>
+<span>4</span>
+<span>5</span>
+<span>6</span>
+<span>7</span>
+</div>
+<!-- Code Area -->
+<div class="whitespace-pre">
+<span class="code-syntax-keyword">interface</span> <span class="code-syntax-type">User</span> {
+    id: <span class="code-syntax-type">number</span>;
+    name: <span class="code-syntax-type">string</span>;
+}
+
+<span class="code-syntax-keyword">function</span> <span class="code-syntax-function">greet</span>(user: <span class="code-syntax-type">User</span>) {
+    <span class="code-syntax-keyword">console</span>.<span class="code-syntax-function">log</span>(<span class="code-syntax-string">"Hello, "</span> + user.name);
+}</div>
+</div>
+</div>
+</section>
+<!-- AI Assistant Sidebar -->
+<aside class="w-[380px] bg-white border-l border-outline-variant flex flex-col shadow-sm">
+<!-- Assistant Header -->
+<div class="h-12 px-md border-b border-outline-variant flex items-center justify-between bg-surface-container-low">
+<div class="flex items-center gap-sm">
+<div class="w-2 h-2 rounded-full bg-emerald-500"></div>
+<span class="font-h2 text-body-base">AI Assistant</span>
+</div>
+<span class="material-symbols-outlined text-secondary cursor-pointer hover:text-primary transition-colors">history</span>
+</div>
+<!-- Chat History -->
+<div class="flex-1 overflow-y-auto p-md space-y-lg">
+<!-- User Message -->
+<div class="flex flex-col items-end">
+<div class="max-w-[85%] bg-surface-container text-on-surface p-md rounded-xl rounded-tr-xs shadow-sm">
+<p class="text-body-base">Can you explain the User interface and the greet function?</p>
+</div>
+<span class="text-[10px] text-slate-400 mt-1 mr-1 uppercase font-bold tracking-tighter">You</span>
+</div>
+<!-- AI Message -->
+<div class="flex flex-col items-start">
+<div class="max-w-[85%] ai-gradient text-on-primary-fixed-variant p-md rounded-xl rounded-tl-xs shadow-sm border border-blue-100">
+<p class="text-body-base mb-sm">The <code class="bg-blue-200/30 px-1 rounded">User</code> interface defines a shape for objects requiring an <code class="bg-blue-200/30 px-1 rounded">id</code> (number) and <code class="bg-blue-200/30 px-1 rounded">name</code> (string).</p>
+<p class="text-body-base">The <code class="bg-blue-200/30 px-1 rounded">greet</code> function accepts an argument of type <code class="bg-blue-200/30 px-1 rounded">User</code> and logs a personalized greeting to the console using string concatenation.</p>
+</div>
+<div class="flex items-center gap-xs mt-1 ml-1">
+<span class="text-[10px] text-blue-500 uppercase font-bold tracking-tighter">AI</span>
+<div class="flex gap-1">
+<span class="material-symbols-outlined text-[14px] text-slate-400 cursor-pointer hover:text-blue-500">content_copy</span>
+<span class="material-symbols-outlined text-[14px] text-slate-400 cursor-pointer hover:text-blue-500">thumb_up</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Input Surface -->
+<div class="p-md border-t border-outline-variant bg-surface-container-lowest">
+<div class="relative mb-md">
+<textarea class="w-full h-24 p-md bg-white border border-outline-variant rounded-xl focus:ring-2 focus:ring-primary/20 focus:border-primary resize-none text-body-base placeholder:text-slate-400 shadow-sm" placeholder="Ask CodeAI anything..."></textarea>
+<div class="absolute bottom-3 right-3 flex gap-xs">
+<button class="p-1 hover:bg-slate-100 rounded text-slate-400 transition-colors">
+<span class="material-symbols-outlined text-[20px]">attach_file</span>
+</button>
+<button class="p-1 hover:bg-slate-100 rounded text-slate-400 transition-colors">
+<span class="material-symbols-outlined text-[20px]">mic</span>
+</button>
+</div>
+</div>
+<div class="flex gap-sm">
+<button class="flex-1 bg-primary text-on-primary py-sm rounded-lg font-manrope font-semibold text-body-sm shadow-sm hover:bg-blue-700 transition-colors flex items-center justify-center gap-xs">
+<span class="material-symbols-outlined text-[18px]">auto_awesome</span>
+                            Generate
+                        </button>
+<button class="flex-1 bg-white border border-primary text-primary py-sm rounded-lg font-manrope font-semibold text-body-sm hover:bg-blue-50 transition-colors flex items-center justify-center gap-xs">
+<span class="material-symbols-outlined text-[18px]">menu_book</span>
+                            Explain
+                        </button>
+</div>
+</div>
+</aside>
+</main>
+</div>
+<!-- Terminal/Status Bar -->
+<footer class="h-6 bg-primary text-white flex items-center justify-between px-md text-[11px] font-medium shrink-0">
+<div class="flex items-center gap-md">
+<div class="flex items-center gap-xs cursor-pointer hover:bg-white/10 px-2 h-full">
+<span class="material-symbols-outlined text-[12px]">account_tree</span>
+<span>main*</span>
+</div>
+<div class="flex items-center gap-xs cursor-pointer hover:bg-white/10 px-2 h-full">
+<span class="material-symbols-outlined text-[12px]">sync</span>
+<span>Synchronized</span>
+</div>
+<div class="flex items-center gap-xs cursor-pointer hover:bg-white/10 px-2 h-full">
+<span class="material-symbols-outlined text-[12px]">error</span>
+<span>0</span>
+<span class="material-symbols-outlined text-[12px]">warning</span>
+<span>2</span>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<span>Spaces: 4</span>
+<span>UTF-8</span>
+<span>TypeScript JSX</span>
+<div class="flex items-center gap-xs bg-white/20 px-2 h-full cursor-pointer">
+<span class="material-symbols-outlined text-[12px]">notifications</span>
+</div>
+</div>
+</footer>
+</body></html>
