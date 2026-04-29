@@ -196,31 +196,6 @@ export function ChatPanel() {
           >
             AI 助手
           </span>
-          <div
-            title={`上下文估算占用 ${contextUsage.percent}%（约 ${contextUsage.estimatedTokens.toLocaleString()} / ${DEFAULT_CONTEXT_TOKEN_LIMIT.toLocaleString()} tokens）`}
-            style={{
-              width: '20px',
-              height: '20px',
-              display: 'inline-flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-            }}
-          >
-            <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
-              <circle cx="10" cy="10" r="8" fill="none" stroke="var(--color-warm-border)" strokeWidth="2" />
-              <circle
-                cx="10"
-                cy="10"
-                r="8"
-                fill="none"
-                stroke="var(--color-ink)"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeDasharray={`${contextUsage.ratio * 50.265} 50.265`}
-                transform="rotate(-90 10 10)"
-              />
-            </svg>
-          </div>
           <select
             value={permissionMode}
             onChange={(e) =>
@@ -252,232 +227,6 @@ export function ChatPanel() {
         </div>
 
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-          {/* 模型选择器 */}
-          <div style={{ position: 'relative' }} ref={menuRef}>
-            <button
-              type="button"
-              onClick={() => setShowModelMenu((v) => !v)}
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: '4px',
-                padding: '6px 10px',
-                fontSize: '12px',
-                background: 'var(--color-parchment)',
-                border: '1px solid var(--color-warm-border)',
-                borderRadius: '6px',
-                cursor: 'pointer',
-                color: 'var(--color-ink)',
-                transition: 'all 0.15s ease',
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.borderColor = 'var(--color-amber)';
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.borderColor = 'var(--color-warm-border)';
-              }}
-            >
-              <svg
-                width="12"
-                height="12"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
-                <line x1="3" y1="9" x2="21" y2="9" />
-                <line x1="9" y1="21" x2="9" y2="9" />
-              </svg>
-              <span
-                style={{
-                  maxWidth: '80px',
-                  overflow: 'hidden',
-                  textOverflow: 'ellipsis',
-                  whiteSpace: 'nowrap',
-                }}
-              >
-                {activeProfile ? activeProfile.name : '选择模型'}
-              </span>
-              <svg
-                width="10"
-                height="10"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                style={{
-                  transform: showModelMenu ? 'rotate(180deg)' : 'rotate(0deg)',
-                  transition: 'transform 0.2s ease',
-                }}
-              >
-                <polyline points="6 9 12 15 18 9" />
-              </svg>
-            </button>
-
-            {showModelMenu && (
-              <div
-                style={{
-                  position: 'absolute',
-                  top: 'calc(100% + 4px)',
-                  right: 0,
-                  zIndex: 20,
-                  minWidth: '220px',
-                  maxHeight: '280px',
-                  overflowY: 'auto',
-                  background: 'var(--color-paper)',
-                  border: '1px solid var(--color-warm-border)',
-                  borderRadius: '8px',
-                  boxShadow: '0 4px 12px rgba(26, 54, 93, 0.12)',
-                  padding: '0.5rem',
-                }}
-              >
-                {profiles.length === 0 ? (
-                  <div
-                    style={{
-                      padding: '1rem',
-                      textAlign: 'center',
-                      fontSize: '12px',
-                      color: 'var(--color-graphite)',
-                    }}
-                  >
-                    暂无模型配置
-                  </div>
-                ) : (
-                  <div
-                    style={{
-                      display: 'flex',
-                      flexDirection: 'column',
-                      gap: '4px',
-                      marginBottom: '0.5rem',
-                    }}
-                  >
-                    {profiles.map((profile) => (
-                      <div
-                        key={profile.id}
-                        style={{
-                          display: 'flex',
-                          flexDirection: 'column',
-                          gap: '4px',
-                          padding: '8px',
-                          background:
-                            profile.id === activeProfileId
-                              ? 'rgba(26, 54, 93, 0.04)'
-                              : 'transparent',
-                          border: `1px solid ${profile.id === activeProfileId ? 'var(--color-ink)' : 'transparent'}`,
-                          borderRadius: '6px',
-                        }}
-                      >
-                        <button
-                          type="button"
-                          onClick={() => {
-                            void setActiveProfile(profile.id);
-                            setShowModelMenu(false);
-                          }}
-                          style={{
-                            display: 'flex',
-                            alignItems: 'center',
-                            justifyContent: 'space-between',
-                            width: '100%',
-                            padding: 0,
-                            background: 'transparent',
-                            border: 'none',
-                            cursor: 'pointer',
-                            textAlign: 'left',
-                          }}
-                        >
-                          <span
-                            style={{
-                              fontSize: '13px',
-                              fontWeight: profile.id === activeProfileId ? 600 : 400,
-                              color: 'var(--color-ink)',
-                            }}
-                          >
-                            {profile.name}
-                          </span>
-                          {profile.id === activeProfileId && (
-                            <svg
-                              width="14"
-                              height="14"
-                              viewBox="0 0 24 24"
-                              fill="none"
-                              stroke="#22c55e"
-                              strokeWidth="2"
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                            >
-                              <polyline points="20 6 9 17 4 12" />
-                            </svg>
-                          )}
-                        </button>
-                        <div style={{ display: 'flex', gap: '4px', justifyContent: 'flex-end' }}>
-                          <button
-                            type="button"
-                            onClick={() => openEditModelModal(profile)}
-                            style={{
-                              padding: '2px 6px',
-                              fontSize: '10px',
-                              background: 'var(--color-parchment)',
-                              border: '1px solid var(--color-warm-border)',
-                              borderRadius: '3px',
-                              cursor: 'pointer',
-                              color: 'var(--color-ink)',
-                            }}
-                          >
-                            编辑
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => void handleDeleteModelProfile(profile.id)}
-                            style={{
-                              padding: '2px 6px',
-                              fontSize: '10px',
-                              background: 'rgba(197, 48, 48, 0.08)',
-                              border: '1px solid var(--color-rose)',
-                              borderRadius: '3px',
-                              cursor: 'pointer',
-                              color: 'var(--color-rose)',
-                            }}
-                          >
-                            删除
-                          </button>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                )}
-                <button
-                  type="button"
-                  onClick={openCreateModelModal}
-                  style={{
-                    width: '100%',
-                    padding: '8px',
-                    fontSize: '12px',
-                    fontWeight: 500,
-                    background: 'var(--color-ink)',
-                    color: 'var(--color-paper)',
-                    border: 'none',
-                    borderRadius: '6px',
-                    cursor: 'pointer',
-                    transition: 'all 0.15s ease',
-                  }}
-                  onMouseEnter={(e) => {
-                    e.currentTarget.style.background = 'var(--color-ink-light)';
-                  }}
-                  onMouseLeave={(e) => {
-                    e.currentTarget.style.background = 'var(--color-ink)';
-                  }}
-                >
-                  + 配置模型
-                </button>
-              </div>
-            )}
-          </div>
-
           {/* 新建会话按钮 */}
           <button
             type="button"
@@ -826,6 +575,280 @@ export function ChatPanel() {
           background: 'var(--color-parchment)',
         }}
       >
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            padding: '0.75rem 1rem 0.25rem',
+            gap: '0.75rem',
+          }}
+        >
+          <div
+            title={`上下文估算占用 ${contextUsage.percent}%（约 ${contextUsage.estimatedTokens.toLocaleString()} / ${DEFAULT_CONTEXT_TOKEN_LIMIT.toLocaleString()} tokens）`}
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: '0.5rem',
+              color: 'var(--color-graphite)',
+              fontSize: '12px',
+            }}
+          >
+            <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
+              <circle cx="10" cy="10" r="8" fill="none" stroke="var(--color-warm-border)" strokeWidth="2" />
+              <circle
+                cx="10"
+                cy="10"
+                r="8"
+                fill="none"
+                stroke="var(--color-ink)"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeDasharray={`${contextUsage.ratio * 50.265} 50.265`}
+                transform="rotate(-90 10 10)"
+              />
+            </svg>
+            <span>{contextUsage.percent}% 上下文</span>
+          </div>
+
+          <div style={{ position: 'relative' }} ref={menuRef}>
+            <button
+              type="button"
+              onClick={() =>
+                setShowModelMenu((v) => {
+                  const next = !v;
+                  // 记录模型菜单显隐，便于排查输入区交互问题。
+                  console.info('[ChatPanel] toggle model menu', { next });
+                  return next;
+                })
+              }
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '4px',
+                padding: '6px 10px',
+                fontSize: '12px',
+                background: 'var(--color-paper)',
+                border: '1px solid var(--color-warm-border)',
+                borderRadius: '6px',
+                cursor: 'pointer',
+                color: 'var(--color-ink)',
+                transition: 'all 0.15s ease',
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.borderColor = 'var(--color-amber)';
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.borderColor = 'var(--color-warm-border)';
+              }}
+            >
+              <svg
+                width="12"
+                height="12"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+                <line x1="3" y1="9" x2="21" y2="9" />
+                <line x1="9" y1="21" x2="9" y2="9" />
+              </svg>
+              <span
+                style={{
+                  maxWidth: '120px',
+                  overflow: 'hidden',
+                  textOverflow: 'ellipsis',
+                  whiteSpace: 'nowrap',
+                }}
+              >
+                {activeProfile ? activeProfile.name : '选择模型'}
+              </span>
+              <svg
+                width="10"
+                height="10"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                style={{
+                  transform: showModelMenu ? 'rotate(180deg)' : 'rotate(0deg)',
+                  transition: 'transform 0.2s ease',
+                }}
+              >
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </button>
+
+            {showModelMenu && (
+              <div
+                style={{
+                  position: 'absolute',
+                  bottom: 'calc(100% + 6px)',
+                  right: 0,
+                  zIndex: 20,
+                  minWidth: '220px',
+                  maxHeight: '280px',
+                  overflowY: 'auto',
+                  background: 'var(--color-paper)',
+                  border: '1px solid var(--color-warm-border)',
+                  borderRadius: '8px',
+                  boxShadow: '0 4px 12px rgba(26, 54, 93, 0.12)',
+                  padding: '0.5rem',
+                }}
+              >
+                {profiles.length === 0 ? (
+                  <div
+                    style={{
+                      padding: '1rem',
+                      textAlign: 'center',
+                      fontSize: '12px',
+                      color: 'var(--color-graphite)',
+                    }}
+                  >
+                    暂无模型配置
+                  </div>
+                ) : (
+                  <div
+                    style={{
+                      display: 'flex',
+                      flexDirection: 'column',
+                      gap: '4px',
+                      marginBottom: '0.5rem',
+                    }}
+                  >
+                    {profiles.map((profile) => (
+                      <div
+                        key={profile.id}
+                        style={{
+                          display: 'flex',
+                          flexDirection: 'column',
+                          gap: '4px',
+                          padding: '8px',
+                          background:
+                            profile.id === activeProfileId
+                              ? 'rgba(26, 54, 93, 0.04)'
+                              : 'transparent',
+                          border: `1px solid ${profile.id === activeProfileId ? 'var(--color-ink)' : 'transparent'}`,
+                          borderRadius: '6px',
+                        }}
+                      >
+                        <button
+                          type="button"
+                          onClick={() => {
+                            // 记录模型切换，方便对照会话行为。
+                            console.info('[ChatPanel] switch model profile', {
+                              profileId: profile.id,
+                              profileName: profile.name,
+                            });
+                            void setActiveProfile(profile.id);
+                            setShowModelMenu(false);
+                          }}
+                          style={{
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'space-between',
+                            width: '100%',
+                            padding: 0,
+                            background: 'transparent',
+                            border: 'none',
+                            cursor: 'pointer',
+                            textAlign: 'left',
+                          }}
+                        >
+                          <span
+                            style={{
+                              fontSize: '13px',
+                              fontWeight: profile.id === activeProfileId ? 600 : 400,
+                              color: 'var(--color-ink)',
+                            }}
+                          >
+                            {profile.name}
+                          </span>
+                          {profile.id === activeProfileId && (
+                            <svg
+                              width="14"
+                              height="14"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="#22c55e"
+                              strokeWidth="2"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                            >
+                              <polyline points="20 6 9 17 4 12" />
+                            </svg>
+                          )}
+                        </button>
+                        <div style={{ display: 'flex', gap: '4px', justifyContent: 'flex-end' }}>
+                          <button
+                            type="button"
+                            onClick={() => openEditModelModal(profile)}
+                            style={{
+                              padding: '2px 6px',
+                              fontSize: '10px',
+                              background: 'var(--color-parchment)',
+                              border: '1px solid var(--color-warm-border)',
+                              borderRadius: '3px',
+                              cursor: 'pointer',
+                              color: 'var(--color-ink)',
+                            }}
+                          >
+                            编辑
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => void handleDeleteModelProfile(profile.id)}
+                            style={{
+                              padding: '2px 6px',
+                              fontSize: '10px',
+                              background: 'rgba(197, 48, 48, 0.08)',
+                              border: '1px solid var(--color-rose)',
+                              borderRadius: '3px',
+                              cursor: 'pointer',
+                              color: 'var(--color-rose)',
+                            }}
+                          >
+                            删除
+                          </button>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+                <button
+                  type="button"
+                  onClick={openCreateModelModal}
+                  style={{
+                    width: '100%',
+                    padding: '8px',
+                    fontSize: '12px',
+                    fontWeight: 500,
+                    background: 'var(--color-ink)',
+                    color: 'var(--color-paper)',
+                    border: 'none',
+                    borderRadius: '6px',
+                    cursor: 'pointer',
+                    transition: 'all 0.15s ease',
+                  }}
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.background = 'var(--color-ink-light)';
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.background = 'var(--color-ink)';
+                  }}
+                >
+                  + 配置模型
+                </button>
+              </div>
+            )}
+          </div>
+        </div>
+
         <ChatComposer
           pendingAttachments={pendingAttachments}
           setPendingAttachments={setPendingAttachments}
